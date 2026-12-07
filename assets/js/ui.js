@@ -177,7 +177,11 @@
         if (e.key === 'Escape') self.toggleConsole(false);
       });
 
-      window.addEventListener('resize', () => { self.engine.resize(); });
+      let resizeRaf = 0;
+      window.addEventListener('resize', () => {
+        if (resizeRaf) return;
+        resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; self.engine.resize(); });
+      });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden && self.mode === 'playing') self.pause(true);
       });
